@@ -1,0 +1,6 @@
+{
+  "name": "Skill-Aegis",
+  "description": "Proof Over Pedigree. AI-powered skill assessment, blind hiring, verification, and fair opportunity infrastructure for India's graduates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

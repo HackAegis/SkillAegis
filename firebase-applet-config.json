@@ -1,0 +1,12 @@
+{
+  "projectId": "hackaegis-certi-auth",
+  "appId": "1:293730604873:web:bcefd04064ef681b702c98",
+  "apiKey": "AIzaSyDveask8AgAFRqDb7B4k6GQ2GbAFxtLEb8",
+  "authDomain": "hackaegis-certi-auth.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-skillaegis-cf46da94-6fad-4dfb-b04d-c6b30dfbbecf",
+  "storageBucket": "hackaegis-certi-auth.firebasestorage.app",
+  "messagingSenderId": "293730604873",
+  "measurementId": "",
+  "oAuthClientId": "293730604873-84uvk1j8j2uoeqpfhel2l048rcj7ab73.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

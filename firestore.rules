@@ -1,0 +1,358 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Pillar 0: Global Default-Deny Safety Net
+    // -------------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helper Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAnonRef(ref) {
+      return ref is string && ref.size() <= 32 && ref.matches('^SA-[A-Z0-9]{4,12}$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'kartikyadav8625@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isVerifiedStaff() {
+      return isVerified() &&
+        exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.verified == true;
+    }
+
+    // -------------------------------------------------------------------------
+    // Pillar 2: Validation Blueprints (verbatim from firebase-blueprint.json)
+    // -------------------------------------------------------------------------
+    function isValidUserAccount(data) {
+      return data.userId is string && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.role is string && data.role in ['candidate', 'employer', 'reviewer', 'admin'] &&
+        isValidAnonRef(data.anonymousRef) &&
+        data.preferredLanguage is string && data.preferredLanguage in ['en', 'hi', 'mr'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIdentityVault(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        (!('collegeName' in data) || (data.collegeName is string && data.collegeName.size() <= 160)) &&
+        (!('city' in data) || (data.city is string && data.city.size() <= 80)) &&
+        (!('state' in data) || (data.state is string && data.state.size() <= 80)) &&
+        (!('graduationYear' in data) || (data.graduationYear is number && data.graduationYear >= 1980 && data.graduationYear <= 2040)) &&
+        (!('cgpa' in data) || (data.cgpa is number && data.cgpa >= 0 && data.cgpa <= 10)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBlindProfile(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        isValidAnonRef(data.anonymousRef) &&
+        data.targetRoleId is string && data.targetRoleId.size() <= 64 && data.targetRoleId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.targetLevelId is string && data.targetLevelId.size() <= 64 && data.targetLevelId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.preferredLanguage is string && data.preferredLanguage in ['en', 'hi', 'mr'] &&
+        data.lowBandwidthMode is bool &&
+        data.voiceAssistanceEnabled is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAssessmentBlueprint(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+        data.journeyType is string && data.journeyType in ['beginner_learning', 'direct_certification', 'company_assessment'] &&
+        data.roleId is string && data.roleId.size() <= 64 && data.roleId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.levelId is string && data.levelId.size() <= 64 && data.levelId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.durationMinutes is number && data.durationMinutes > 0 && data.durationMinutes <= 600 &&
+        data.totalMarks is number && data.totalMarks > 0 && data.totalMarks <= 1000 &&
+        data.passingThresholdPercent is number && data.passingThresholdPercent >= 0 && data.passingThresholdPercent <= 100 &&
+        data.easyPct is number && data.easyPct >= 0 && data.easyPct <= 100 &&
+        data.mediumPct is number && data.mediumPct >= 0 && data.mediumPct <= 100 &&
+        data.hardPct is number && data.hardPct >= 0 && data.hardPct <= 100 &&
+        data.expertPct is number && data.expertPct >= 0 && data.expertPct <= 100 &&
+        (data.easyPct + data.mediumPct + data.hardPct + data.expertPct == 100) &&
+        data.randomizeOrder is bool &&
+        data.useApprovedPoolOnly is bool &&
+        data.status is string && data.status in ['draft', 'in_review', 'approved', 'archived'] &&
+        data.version is number && data.version >= 1 && data.version <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStaffRole(data) {
+      return data.userId is string && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.role is string && data.role in ['employer', 'reviewer'] &&
+        data.verified is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.userId is string && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.actorId is string && data.actorId.size() <= 128 && data.actorId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 80 &&
+        data.entityType is string && data.entityType.size() >= 2 && data.entityType.size() <= 64 &&
+        data.entityId is string && data.entityId.size() <= 128 && data.entityId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 300 &&
+        data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /users/{userId} — Non-PII Account Anchor (no self-assigned admin role!)
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserAccount(incoming()) &&
+        incoming().keys().hasAll(['userId', 'role', 'anonymousRef', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'role', 'anonymousRef', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+        incoming().userId == request.auth.uid &&
+        incoming().role == 'candidate' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserAccount(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().anonymousRef == existing().anonymousRef &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['preferredLanguage', 'updatedAt'])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'preferredLanguage', 'updatedAt']))
+        );
+
+      allow delete: if false;
+
+      // -----------------------------------------------------------------------
+      // /users/{userId}/private/{docId} — STRICT IDENTITY VAULT (PII Isolation)
+      // Employers & Reviewers are strictly denied access to this subcollection.
+      // -----------------------------------------------------------------------
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'identity' && (isOwner(userId) || isAdmin());
+        allow list: if false;
+
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'identity' &&
+          isOwner(userId) &&
+          isValidIdentityVault(incoming()) &&
+          incoming().keys().hasAll(['ownerId', 'fullName', 'email', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['ownerId', 'fullName', 'email', 'collegeName', 'city', 'state', 'graduationYear', 'cgpa', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'identity' &&
+          isValidIdentityVault(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (isOwner(userId) || isAdmin()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'collegeName', 'city', 'state', 'graduationYear', 'cgpa', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(docId) && docId == 'identity' && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // /blindProfiles/{anonymousRef} — PII-Free Evaluation Profile
+    // Red Team Patch: bind anonymousRef strictly to users/{uid}.anonymousRef
+    // -------------------------------------------------------------------------
+    match /blindProfiles/{anonymousRef} {
+      allow get: if isValidAnonRef(anonymousRef) && (
+        isOwner(existing().ownerId) || isAdmin() || isVerifiedStaff()
+      );
+      allow list: if isSignedIn() && (
+        existing().ownerId == request.auth.uid || isAdmin() || isVerifiedStaff()
+      );
+
+      allow create: if isVerified() &&
+        isValidAnonRef(anonymousRef) &&
+        isValidBlindProfile(incoming()) &&
+        incoming().keys().hasAll(['ownerId', 'anonymousRef', 'targetRoleId', 'targetLevelId', 'preferredLanguage', 'lowBandwidthMode', 'voiceAssistanceEnabled', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'anonymousRef', 'targetRoleId', 'targetLevelId', 'preferredLanguage', 'lowBandwidthMode', 'voiceAssistanceEnabled', 'createdAt', 'updatedAt']) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().anonymousRef == anonymousRef &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.anonymousRef == anonymousRef;
+
+      allow update: if isVerified() &&
+        isValidAnonRef(anonymousRef) &&
+        isValidBlindProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().anonymousRef == existing().anonymousRef &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (isOwner(existing().ownerId) || isAdmin()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['targetRoleId', 'targetLevelId', 'preferredLanguage', 'lowBandwidthMode', 'voiceAssistanceEnabled', 'updatedAt']);
+
+      allow delete: if isValidAnonRef(anonymousRef) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /assessmentBlueprints/{blueprintId} — Validated Employer / Platform Rules
+    // -------------------------------------------------------------------------
+    match /assessmentBlueprints/{blueprintId} {
+      allow get: if isValidId(blueprintId) && (
+        isOwner(existing().ownerId) || isAdmin() || isVerifiedStaff()
+      );
+      allow list: if isSignedIn() && (
+        existing().ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isVerified() &&
+        isValidId(blueprintId) &&
+        isValidAssessmentBlueprint(incoming()) &&
+        incoming().keys().hasAll([
+          'ownerId', 'title', 'journeyType', 'roleId', 'levelId',
+          'durationMinutes', 'totalMarks', 'passingThresholdPercent',
+          'easyPct', 'mediumPct', 'hardPct', 'expertPct',
+          'randomizeOrder', 'useApprovedPoolOnly', 'status', 'version',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'ownerId', 'title', 'journeyType', 'roleId', 'levelId',
+          'durationMinutes', 'totalMarks', 'passingThresholdPercent',
+          'easyPct', 'mediumPct', 'hardPct', 'expertPct',
+          'randomizeOrder', 'useApprovedPoolOnly', 'status', 'version',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'draft' &&
+        incoming().version == 1 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(blueprintId) &&
+        isValidAssessmentBlueprint(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'journeyType', 'roleId', 'levelId', 'durationMinutes',
+            'totalMarks', 'passingThresholdPercent', 'easyPct', 'mediumPct',
+            'hardPct', 'expertPct', 'randomizeOrder', 'useApprovedPoolOnly',
+            'status', 'version', 'updatedAt'
+          ])) ||
+          (isOwner(existing().ownerId) && existing().status != 'archived' && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'roleId', 'levelId', 'durationMinutes', 'totalMarks',
+            'passingThresholdPercent', 'easyPct', 'mediumPct', 'hardPct',
+            'expertPct', 'randomizeOrder', 'useApprovedPoolOnly', 'status',
+            'version', 'updatedAt'
+          ]) && incoming().status in ['draft', 'in_review', 'archived'])
+        );
+
+      allow delete: if isValidId(blueprintId) && (
+        (isOwner(existing().ownerId) && existing().status == 'draft') || isAdmin()
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // /staffRoles/{uid} & /admins/{uid} — Trusted RBAC Lookup Collections
+    // -------------------------------------------------------------------------
+    match /staffRoles/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(uid) &&
+        isValidStaffRole(incoming()) &&
+        incoming().keys().hasAll(['userId', 'role', 'verified', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'role', 'verified', 'createdAt', 'updatedAt']) &&
+        incoming().userId == uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(uid) &&
+        isValidStaffRole(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['role', 'verified', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(uid) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().keys().hasAll(['userId', 'createdAt']) &&
+        incoming().keys().hasOnly(['userId', 'createdAt']) &&
+        incoming().userId == uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+
+    // -------------------------------------------------------------------------
+    // /auditLogs/{logId} — Immutable Append-Only Audit Log
+    // -------------------------------------------------------------------------
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(logId) &&
+        isValidAuditLog(incoming()) &&
+        incoming().keys().hasAll(['actorId', 'action', 'entityType', 'entityId', 'summary', 'createdAt']) &&
+        incoming().keys().hasOnly(['actorId', 'action', 'entityType', 'entityId', 'summary', 'createdAt']) &&
+        incoming().actorId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

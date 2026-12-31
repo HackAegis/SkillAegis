@@ -1,0 +1,1150 @@
+# PROMPT 1/3 — SKILL-AEGIS
+## Complete Product Foundation, System Architecture, Project Setup & Master Development Checklist
+
+Act as a **Principal Software Architect, Senior Full-Stack Engineer, AI/ML Engineer, Product Designer, Database Architect, Security Engineer and Technical Project Manager**.
+
+We are building a serious, scalable, production-oriented platform named:
+
+# SKILL-AEGIS
+### Proof Over Pedigree.
+
+**Product category:** AI-powered skill assessment, skill verification, blind hiring and career opportunity infrastructure.
+
+This is not a simple resume builder, quiz application, job portal or AI chatbot. It is a complete skill-first ecosystem where candidates demonstrate real capabilities, employers evaluate verified evidence, and opportunities are matched based on actual skills rather than institutional reputation.
+
+This is Prompt 1 of a structured three-prompt development process.
+
+Your responsibility in this phase is to establish the complete product foundation, architecture, project structure, database blueprint, UI foundation and a comprehensive persistent development tracker named `Checklist.html`.
+
+Do not attempt to implement every advanced feature in this first phase. Establish a technically sound foundation so Prompts 2 and 3 can extend it without architectural rework.
+
+---
+
+# 1. NON-NEGOTIABLE DEVELOPMENT RULES
+
+Follow these rules throughout the project:
+
+1. First inspect the existing repository, files, installed dependencies, current implementation and environment.
+2. Never blindly delete, replace or overwrite working code.
+3. Preserve existing functionality unless a change is necessary and justified.
+4. Do not create duplicate modules, duplicate database tables or multiple competing implementations of the same feature.
+5. Maintain a consistent naming convention, architecture and design system.
+6. Use reusable components, services, hooks, schemas and utilities.
+7. Use TypeScript wherever applicable. Avoid `any` unless absolutely necessary and documented.
+8. Implement real functionality, not buttons that only display alerts or fake success messages.
+9. Never expose secret keys, service-role keys or privileged credentials in client-side code.
+10. Never fabricate integrations, API responses, certifications, job listings or verification results.
+11. Do not mark a feature completed merely because its UI exists.
+12. Every feature must have testable acceptance criteria.
+13. Update `Checklist.html` whenever a task is actually completed, partially completed, blocked or deferred.
+14. Preserve the checklist and its existing progress across all three prompts.
+15. Before finishing, run the available build, type-check, lint and tests. Report actual results, not assumed results.
+
+If a requirement cannot be implemented because credentials, external API access or other dependencies are unavailable, create the correct integration boundary and mark it BLOCKED or PENDING. Do not simulate a successful production integration.
+
+---
+
+# 2. PRODUCT VISION
+
+Skill-Aegis exists to solve one major problem:
+
+Traditional hiring often gives excessive importance to college reputation, CGPA, academic marks, resume presentation and previous institutional opportunities.
+
+A candidate from an overlooked college may possess excellent practical skills but never receive an opportunity to demonstrate them.
+
+Skill-Aegis changes this process.
+
+Our central principle:
+
+**Demonstrated capability should matter more than institutional pedigree.**
+
+The platform must help users:
+
+- Discover relevant skills.
+- Select career roles and experience levels.
+- Learn through structured roadmaps.
+- Access free and useful learning resources.
+- Take practical assessments.
+- Verify their actual skills.
+- Earn verifiable skill credentials.
+- Discover suitable jobs.
+- Participate in company-specific assessments.
+- Build an evidence-backed skill profile.
+- Get considered by employers through blind evaluation.
+
+Employers must be able to:
+
+- Create job roles and assessment campaigns.
+- Define required skills and proficiency levels.
+- Upload their own question banks.
+- Generate AI-assisted assessments.
+- Conduct practical coding and non-coding evaluations.
+- View anonymous candidate performance.
+- Inspect proof of work and verification evidence.
+- Shortlist candidates based on job-relevant capabilities.
+- Reveal candidate identity only at the authorized stage.
+
+---
+
+# 3. PRODUCT ECOSYSTEM — THREE MAIN USERS
+
+Build the architecture around three primary user categories.
+
+## A. Candidate
+
+Candidate features:
+
+- Registration and authentication.
+- Profile and preferences.
+- Career role selection.
+- Skill and proficiency selection.
+- Beginner learning roadmap.
+- Free resource discovery.
+- Skill assessments.
+- Certification exams.
+- Company-specific assessments.
+- Real-time coding workspace.
+- Assessment history.
+- Skill progress.
+- Verified Skill Passport.
+- QR verification.
+- Job discovery and matching.
+- Application and assessment tracking.
+- Notifications.
+- Privacy and accessibility settings.
+
+## B. Employer / Company
+
+Employer features:
+
+- Company registration and verification.
+- Employer dashboard.
+- Company profile.
+- Job and assessment creation.
+- Role and skill requirements.
+- Question bank management.
+- Assessment scheduling.
+- Candidate management.
+- Blind evaluation.
+- Candidate evidence cards.
+- FairScore and assessment reports.
+- Human review.
+- Shortlisting.
+- Authorized identity reveal.
+- Hiring outcome feedback.
+
+## C. Admin / Reviewer
+
+Admin features:
+
+- Platform administration.
+- User and company verification.
+- Assessment moderation.
+- Question bank moderation.
+- Suspicious submission review.
+- Candidate appeals.
+- Audit history.
+- Bias and fairness monitoring.
+- Certification management.
+- Job source monitoring.
+- System and integration monitoring.
+
+Use role-based access control throughout.
+
+---
+
+# 4. ASSESSMENT ECOSYSTEM — CORE PRODUCT LOGIC
+
+The assessment engine is the most important part of Skill-Aegis.
+
+It must support both ROLE-BASED and LEVEL-BASED assessments.
+
+## 4.1 Role-based assessments
+
+Support a scalable role catalogue, including:
+
+- Software Development Engineer (SDE)
+- Frontend Developer
+- Backend Developer
+- Full Stack Developer
+- AI/ML Engineer
+- Data Scientist
+- Data Analyst
+- DevOps Engineer
+- Cloud Engineer
+- Cybersecurity Engineer
+- QA Engineer / Tester
+- UI/UX Designer
+- Product Manager
+- Business Analyst
+- Other configurable technical and non-technical roles.
+
+Do not hardcode the platform to only these roles. Build an extensible role and skill catalogue.
+
+## 4.2 Level-based assessments
+
+Each role must support configurable levels.
+
+Examples:
+
+- Beginner
+- Foundation
+- Intermediate
+- Advanced
+- Expert
+
+For software engineering, allow role-specific levels such as:
+
+- SDE-1
+- SDE-2
+- Senior SDE
+- Staff / Lead Engineer
+
+For other careers, support appropriate level names such as Junior, Mid-Level, Senior and Product Manager levels.
+
+Do not assume that SDE levels and every other role's levels are interchangeable.
+
+## 4.3 Assessment difficulty
+
+Every question and task should have metadata:
+
+- Role
+- Required skill
+- Skill subtopic
+- Level
+- Difficulty
+- Question type
+- Expected completion time
+- Marks
+- Evaluation method
+- Test cases or expected answer
+- Explanation and reference
+- Language availability
+- Question source
+- Version
+- Approval status
+
+Difficulty categories:
+
+- Easy
+- Medium
+- Hard
+- Expert
+
+The system must support structured assessment blueprints and configurable scoring.
+
+---
+
+# 5. THREE CANDIDATE JOURNEYS
+
+Implement the product architecture to support three distinct journeys.
+
+## Journey A — Beginner / Learning Path
+
+A beginner should be able to:
+
+1. Select a desired role.
+2. Select a target level.
+3. Complete an initial skill assessment.
+4. Receive a skill-gap report.
+5. Get a personalized learning roadmap.
+6. Discover free learning resources.
+7. Learn and practise.
+8. Retake skill assessments.
+9. Take a qualifying certification exam.
+10. Receive a verifiable certificate if eligible.
+
+The roadmap should connect skills, subtopics, prerequisites, practice and assessments.
+
+Learning resources must be useful and relevant. Never claim a resource is free without checking its actual availability.
+
+## Journey B — Direct Certification / Assessment
+
+A candidate who already has the required skills must be able to:
+
+1. Choose a role and level.
+2. Review assessment eligibility and rules.
+3. Take the qualifying assessment.
+4. Receive a result and score breakdown.
+5. Compare their performance with the defined qualifying criteria.
+6. Pass or fail based on the published policy.
+7. Receive a certificate if they meet the requirements.
+8. Access their verified skill record.
+
+Do not invent universal pass marks. Each assessment must have a configurable passing threshold and scoring policy.
+
+## Journey C — Company / Employer Assessment
+
+A candidate applying for a company assessment should be able to:
+
+1. View a genuine employer assessment invitation.
+2. Understand eligibility, rules and assessment format.
+3. Register or apply.
+4. Take the company assessment.
+5. Complete coding, technical or other role-specific tasks.
+6. View permitted results and progress.
+7. Receive shortlist or rejection status where the employer allows it.
+8. Continue to the next hiring stage.
+
+Company-specific exams and general Skill-Aegis certification exams must remain logically distinct.
+
+---
+
+# 6. QUESTION BANK — EMPLOYER CONTROL + AI ASSISTANCE
+
+This is a mandatory product capability.
+
+AI-generated questions may be incorrect, ambiguous, outdated or unsuitable.
+
+Therefore, the employer must have full control over the final assessment.
+
+Build the architecture to support:
+
+- Manual question creation.
+- Bulk question upload.
+- CSV/Excel question import.
+- Question bank categorization.
+- Role and level tagging.
+- Difficulty tagging.
+- Marks and time allocation.
+- Expected answers.
+- Coding test cases.
+- Question review and approval.
+- Assessment blueprint creation.
+- Random question selection.
+- Randomized question ordering.
+- Configurable question pools.
+- Assessment versioning.
+
+Important rule:
+
+If an employer uploads an approved set of questions and chooses to use the same set for every applicant, every eligible applicant must receive questions from the same approved assessment pool, with randomized ordering.
+
+Do not silently generate different difficulty levels or substitute unapproved questions.
+
+Randomization must preserve the employer's configured assessment blueprint, marks distribution, difficulty distribution and total duration.
+
+AI may suggest questions, explanations and test cases, but employer-approved content must take precedence.
+
+---
+
+# 7. BLIND HIRING AND IDENTITY SEPARATION
+
+Blind evaluation is a foundational architecture requirement.
+
+During evaluation and initial shortlisting, the scoring system must not access:
+
+- Candidate name.
+- College or university name.
+- College reputation or ranking.
+- CGPA.
+- Academic marks.
+- Gender.
+- Photograph.
+- Personal contact information.
+- Other unnecessary identity information.
+
+Create a dedicated Identity Vault and separate it from blind assessment and evaluation data.
+
+Use an anonymous candidate reference such as:
+
+SA-1001
+
+The evaluation engine should operate on this anonymous reference.
+
+The employer must initially receive evidence-based candidate profiles, not personally identifying resumes.
+
+After the relevant shortlist stage, identity may be revealed only through a defined authorization policy, with appropriate access controls and candidate privacy safeguards.
+
+Do not pretend blind evaluation can guarantee zero bias. The platform must support fairness auditing and transparent reporting.
+
+---
+
+# 8. SECURITY-FIRST ARCHITECTURE
+
+Security must be planned from the beginning.
+
+The platform will conduct assessments where candidates may attempt to use:
+
+- External AI tools.
+- Bots.
+- Search engines.
+- Other devices.
+- Screenshots.
+- Image-based question solving.
+- Copied answers.
+- Shared submissions.
+- Automated code generation.
+
+Do not promise impossible cheating prevention.
+
+Do not rely on AI text detectors as proof of cheating.
+
+Do not rely on invisible prompt-injection instructions hidden inside images. Image-based prompt injection is not a dependable way to prevent AI models from answering questions.
+
+Instead, design a layered assessment-security architecture supporting:
+
+1. Authenticated assessment sessions.
+2. Server-controlled assessment timing.
+3. Randomized question ordering.
+4. Approved equivalent question variants where configured.
+5. Question and answer access restrictions.
+6. Short-lived assessment access tokens.
+7. Server-side answer validation.
+8. Task-specific test cases.
+9. Submission version tracking.
+10. Relevant work-process evidence.
+11. Similarity analysis with human review.
+12. Explain-Your-Work follow-up questions.
+13. Suspicious session indicators.
+14. Rate limiting and abuse prevention.
+15. Audit logs.
+16. Candidate appeals.
+17. Secure coding execution environments.
+18. Clear exam rules and privacy disclosures.
+
+Where supported and appropriate, browser focus changes or unusual session events may be recorded as review signals, not automatic proof of misconduct.
+
+Do not collect invasive keystrokes, passwords, unrelated personal data or covert recordings.
+
+No suspicious signal should automatically establish that a candidate cheated.
+
+Separate technical score from authenticity status.
+
+Use these statuses:
+
+- Consistent
+- Ambiguous
+- Conflicting
+
+Ambiguous and conflicting submissions must support human review and appeals.
+
+---
+
+# 9. REAL-TIME CODING AND PRACTICAL WORKSPACE
+
+The product must eventually provide an integrated assessment workspace.
+
+It should support:
+
+- Language selection.
+- Code editor.
+- Syntax highlighting.
+- Question statement.
+- Input/output examples.
+- Run code.
+- Submit solution.
+- Test case execution.
+- Custom input.
+- Execution result.
+- Error output.
+- Time and memory limits.
+- Submission history.
+- Assessment timer.
+- Autosave.
+- Secure backend execution.
+
+Languages should be configurable. Initial priorities can include Java, Python, C, C++, JavaScript and SQL.
+
+For development and technical roles, the platform should eventually support realistic tasks such as:
+
+- Coding problems.
+- API development.
+- Frontend implementation.
+- Database queries.
+- Debugging.
+- Mini-projects.
+- System design.
+- Code review.
+- Technical explanations.
+
+Do not execute candidate code on the main application server.
+
+Use a separate, isolated execution service or sandbox with strict CPU, memory, time, filesystem and network restrictions.
+
+The initial phase must define the interface boundaries and architecture for this workspace.
+
+---
+
+# 10. PROOF OF SKILL — WORKDNA AND VERIFICATION
+
+Skill-Aegis should verify skills through real evidence.
+
+Plan an evidence engine that can capture relevant information such as:
+
+- Initial and final submission.
+- Meaningful revisions.
+- Task-specific test results.
+- Output artifacts.
+- Relevant process events.
+- Candidate explanations.
+- Verification questions.
+- Reviewer decisions.
+
+Do not treat process logs as conclusive proof of authorship.
+
+Design the following logical components:
+
+- WorkDNA Evidence Engine.
+- Task Validation Engine.
+- Authenticity Analysis Engine.
+- Explain-Your-Work.
+- Human Review.
+- Appeal and Resolution.
+- Evidence-backed FairScore.
+
+The technical skill score and authenticity status must remain separate.
+
+---
+
+# 11. CAREER ROADMAP AND RESOURCE ENGINE
+
+The platform should not only evaluate candidates; it should help them improve.
+
+Create the architecture for:
+
+- Role-specific roadmaps.
+- Level-specific roadmaps.
+- Skill prerequisites.
+- Topic and subtopic mapping.
+- Learning resources.
+- Practice questions.
+- Milestone tracking.
+- Skill-gap analysis.
+- Progress tracking.
+- Retesting.
+
+For example:
+
+Software Development Engineer
+→ Programming Fundamentals
+→ Data Structures and Algorithms
+→ OOP
+→ DBMS
+→ Operating Systems
+→ Computer Networks
+→ Development Projects
+→ Role Assessment
+→ Certification.
+
+The roadmap must be configurable and extendable to AI/ML, Frontend, Backend, DevOps, Product Management and other roles.
+
+Resources can come from verified public documentation, courses and learning platforms. Track title, provider, URL, language, cost/availability and last-verified date.
+
+---
+
+# 12. JOB DISCOVERY AND ELIGIBILITY ENGINE
+
+Plan a future job discovery system.
+
+The goal is to identify relevant and genuine opportunities from supported job sources.
+
+The system should eventually:
+
+- Discover jobs through official APIs, feeds, employer integrations or permitted sources.
+- Store source and original URL.
+- Identify role and skills.
+- Extract eligibility criteria.
+- Compare candidate skills with job requirements.
+- Identify location, experience and qualification constraints.
+- Show application deadlines.
+- Track source verification time.
+- Detect expired or duplicate listings.
+- Provide a match explanation.
+
+Never claim a job is genuine solely because it was scraped.
+
+Never bypass CAPTCHAs, authentication, robots restrictions, rate limits or website terms.
+
+If a source does not allow automated access, use an official API, partnership, feed or user-provided link.
+
+Show the original job source and clearly distinguish:
+
+- Source verified.
+- Employer verified.
+- Eligibility matched.
+- Needs manual verification.
+- Expired or unavailable.
+
+This feature will be implemented in a later phase, but its data model and integration boundaries should be anticipated.
+
+---
+
+# 13. BHARAT-FIRST ACCESSIBILITY
+
+Accessibility is a product principle, not an optional cosmetic feature.
+
+The architecture must support:
+
+- Low-end Android phones.
+- Responsive mobile interfaces.
+- Low-bandwidth usage.
+- Multilingual UI.
+- Hindi and Marathi initial priorities.
+- English.
+- Voice-assisted interaction.
+- Text-to-speech and speech-to-text integration boundaries.
+- Screen-reader compatibility.
+- Keyboard navigation.
+- Clear visual contrast.
+- Large touch targets.
+- Accessible assessment instructions.
+- Offline assessment preparation and drafts.
+
+Blind and visually impaired candidate support must be included in the long-term accessibility roadmap, even if advanced accessible assessment features are implemented later.
+
+Do not treat a language translation as automatically equivalent to a validated assessment. Language-specific assessment content and scoring need quality checks.
+
+---
+
+# 14. FUTURE MODULES THAT MUST NOT BE FORGOTTEN
+
+Create architecture and checklist entries for the following:
+
+1. Blind Evaluation Engine.
+2. Adaptive Assessment Engine.
+3. FairScore Engine.
+4. WorkDNA Proof-of-Work.
+5. Authenticity Verification.
+6. Explain-Your-Work.
+7. Human Review and Appeal.
+8. Skill Graph.
+9. Skill Passport.
+10. Verifiable QR credentials.
+11. BiasLens fairness analytics.
+12. Offline Assessment Companion.
+13. Multilingual assessment support.
+14. Voice-assisted accessibility.
+15. Real-time coding workspace.
+16. Company-specific examination.
+17. Beginner learning and roadmap.
+18. Free resource discovery.
+19. Employer question bank.
+20. AI-assisted question generation.
+21. Job discovery and eligibility matching.
+22. Rings RP-4 optional integration.
+23. Employer evidence cards.
+24. Counterfactual Shortlist.
+25. Employer feedback and hiring outcome analytics.
+
+All these must appear in the master project tracker with appropriate priority and implementation phase.
+
+---
+
+# 15. TECHNOLOGY STACK — ARCHITECTURE DECISION
+
+Use the following as the preferred architecture. Inspect the existing project before changing dependencies.
+
+## Backend and database
+
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Supabase Row Level Security.
+- Supabase Realtime where genuinely useful.
+- Supabase Edge Functions for appropriate lightweight server-side operations.
+
+Use Supabase as the primary managed database and authentication foundation.
+
+Do not place privileged database operations or secrets in the client.
+
+Use migrations for schema management.
+
+Use generated or maintained TypeScript database types.
+
+Design proper foreign keys, indexes, constraints, validation and RLS policies.
+
+Never use a service-role key in Expo or browser code.
+
+## Mobile application
+
+- Expo.
+- React Native.
+- Expo Router.
+- TypeScript.
+- Reusable component architecture.
+
+The candidate experience should be mobile-first and work well on Android devices.
+
+## Web application
+
+Use a dedicated web architecture where needed for:
+
+- Employer dashboard.
+- Reviewer dashboard.
+- Admin dashboard.
+- Advanced assessment management.
+- Desktop coding workspace.
+
+A suitable architecture is Next.js with TypeScript.
+
+Share common schemas, types, design tokens and business logic between applications where practical.
+
+Do not force a desktop IDE experience into a mobile-only layout.
+
+## UI and design
+
+Use a clean, premium, modern and professional design system.
+
+Preferred visual direction:
+
+- Dark charcoal / near-black foundation.
+- White and neutral surfaces.
+- Orange as a controlled accent.
+- Green for verified/success states.
+- Red and amber for warnings and review states.
+- Strong typography.
+- Clear spacing.
+- Accessible contrast.
+- Minimal unnecessary gradients.
+- Responsive layouts.
+- Professional data dashboards.
+
+Avoid a generic AI-generated landing-page appearance.
+
+The interface should feel like a serious technology product.
+
+## AI integration
+
+Design a provider-independent AI service layer.
+
+Do not hardwire the entire platform to one model provider.
+
+Support configurable providers for:
+
+- Job description skill extraction.
+- Assessment suggestions.
+- Roadmap generation.
+- Explanation generation.
+- Multilingual assistance.
+- Evidence summarization.
+- Skill-gap analysis.
+
+AI output must be validated against schemas and reviewed where necessary.
+
+AI must not silently alter employer-approved assessments or independently make high-stakes hiring decisions.
+
+## Coding execution
+
+Keep code execution outside the primary API and database service.
+
+Plan an isolated worker architecture. Do not use a normal Supabase Edge Function as an unrestricted environment for executing untrusted candidate code.
+
+## Recommended project organization
+
+Use a maintainable monorepo where appropriate.
+
+Potential structure:
+
+skill-aegis/
+  apps/
+    mobile/
+    web/
+  packages/
+    shared-types/
+    validation/
+    ui/
+    config/
+  supabase/
+    migrations/
+    functions/
+    seed/
+  services/
+    assessment-engine/
+    ai-service/
+    code-execution/
+    job-discovery/
+  docs/
+  tests/
+  Checklist.html
+  README.md
+
+Adapt the structure to the actual repository rather than creating unnecessary empty directories.
+
+---
+
+# 16. MANDATORY FILE: Checklist.html
+
+This is one of the most important requirements.
+
+Create a real, usable and professional project tracking dashboard:
+
+# Checklist.html
+
+It must be a standalone HTML file that opens directly in a browser.
+
+Do not create a simple plain checklist. Build a complete development management interface.
+
+It must be the central source of truth for project progress across all three prompts.
+
+## 16.1 Checklist structure
+
+Organize the project into:
+
+- Product Foundation.
+- Architecture.
+- Authentication and Security.
+- Candidate Platform.
+- Employer Platform.
+- Admin and Reviewer Platform.
+- Role Catalogue.
+- Skill Catalogue.
+- Learning Roadmaps.
+- Assessment Engine.
+- Question Bank.
+- Coding Workspace.
+- Blind Hiring.
+- WorkDNA.
+- Authenticity Verification.
+- FairScore.
+- Certification.
+- Skill Passport.
+- Skill Graph.
+- Multilingual Support.
+- Accessibility.
+- Offline Companion.
+- Job Discovery.
+- BiasLens.
+- Analytics.
+- Integrations.
+- Testing.
+- Deployment.
+- Documentation.
+
+Every module must have detailed topics and subtopics.
+
+## 16.2 Task-level tracking
+
+Each task must have:
+
+- Unique task ID.
+- Module.
+- Feature.
+- Subfeature.
+- Description.
+- Priority.
+- Phase.
+- Status.
+- Dependencies.
+- Acceptance criteria.
+- Notes.
+
+Use these statuses:
+
+- NOT STARTED
+- IN PROGRESS
+- COMPLETED
+- BLOCKED
+- DEFERRED
+
+Use these priorities:
+
+- P0 — Critical.
+- P1 — High.
+- P2 — Medium.
+- P3 — Future enhancement.
+
+## 16.3 Dashboard summary
+
+At the top, show:
+
+- Total tasks.
+- Completed tasks.
+- In-progress tasks.
+- Pending tasks.
+- Blocked tasks.
+- Overall completion percentage.
+- Completion percentage by module.
+- Phase progress.
+
+Calculate these numbers from actual task records. Never hardcode progress statistics.
+
+## 16.4 Interactive features
+
+The checklist must support:
+
+- Expand/collapse modules.
+- Expand/collapse subtasks.
+- Mark task completed.
+- Change task status.
+- Change priority.
+- Add implementation notes.
+- Search tasks.
+- Filter by module.
+- Filter by priority.
+- Filter by status.
+- Filter by phase.
+- Show pending tasks.
+- Show completed tasks.
+- Show blocked tasks.
+- Show overall progress.
+- Show module-wise progress.
+
+## 16.5 Persistent progress
+
+The checklist must preserve progress after refreshing or closing the browser.
+
+Use browser localStorage for local persistence.
+
+Also support:
+
+- Export checklist data as JSON.
+- Import previously exported checklist JSON.
+- Reset progress only after confirmation.
+- Show the last saved timestamp.
+
+Keep the checklist HTML self-contained where practical. Do not require a backend just to use the tracker.
+
+Make sure imported data is validated and does not silently destroy existing progress.
+
+## 16.6 Completion rules
+
+A task must not be marked COMPLETED just because a screen exists.
+
+For implementation tasks, completion requires the relevant acceptance criteria to be satisfied.
+
+Examples:
+
+- Authentication is completed only after signup, login, logout, session persistence and role protection work.
+- Database setup is completed only after migrations and appropriate RLS policies are verified.
+- Assessment completion requires actual task delivery, submission and evaluation flow.
+- Coding execution completion requires successful isolated execution and security checks.
+- Blind evaluation completion requires actual identity separation, not merely hiding names in the UI.
+
+Keep the task tracker honest.
+
+If something is only partially implemented, use IN PROGRESS.
+
+If external credentials are unavailable, use BLOCKED or PENDING with a clear note.
+
+## 16.7 Visual requirements
+
+Make Checklist.html look like a professional engineering project dashboard.
+
+It should include:
+
+- Clean navigation.
+- Module cards or structured sections.
+- Progress bars.
+- Status indicators.
+- Priority labels.
+- Search and filters.
+- Expandable task trees.
+- Readable typography.
+- Responsive layout.
+- Dark/light appearance if practical.
+
+Avoid excessive decoration.
+
+The file must remain usable on desktop and mobile.
+
+---
+
+# 17. DATABASE BLUEPRINT
+
+Before implementing application-specific features, create a documented database blueprint.
+
+Plan entities for:
+
+- Users.
+- User roles.
+- Candidate profiles.
+- Employer profiles.
+- Companies.
+- Identity records.
+- Roles.
+- Role levels.
+- Skills.
+- Skill subtopics.
+- Skill prerequisites.
+- Learning roadmaps.
+- Learning resources.
+- Assessments.
+- Assessment blueprints.
+- Questions.
+- Question options.
+- Coding tasks.
+- Test cases.
+- Question banks.
+- Assessment sessions.
+- Candidate submissions.
+- WorkDNA events.
+- Validation results.
+- Authenticity checks.
+- Human reviews.
+- FairScores.
+- Certificates.
+- Skill passports.
+- Job listings.
+- Job skills.
+- Applications.
+- Shortlists.
+- Audit logs.
+
+For this phase, document:
+
+- Entity relationships.
+- Primary keys.
+- Foreign keys.
+- Important constraints.
+- Index strategy.
+- Sensitive data boundaries.
+- RLS strategy.
+- Migration strategy.
+
+Do not create every table immediately if the feature is not yet being implemented. Avoid speculative overengineering.
+
+Create the minimum foundation schema required by Prompt 1 and document future schema extensions.
+
+---
+
+# 18. REQUIRED DELIVERABLES FOR PROMPT 1
+
+Complete the following in this phase:
+
+### A. Repository analysis
+
+- Inspect existing code.
+- Identify the current framework.
+- Identify current dependencies.
+- Identify existing database configuration.
+- Identify missing environment variables.
+- Identify existing functionality.
+- Document architecture risks.
+
+### B. Product foundation
+
+- Define the product structure.
+- Define user roles.
+- Define primary navigation.
+- Define module boundaries.
+- Define shared design principles.
+
+### C. Technical foundation
+
+- Set up or validate the monorepo.
+- Configure TypeScript.
+- Configure application routing.
+- Establish Supabase client architecture safely.
+- Prepare environment variable templates.
+- Establish database migration structure.
+- Prepare shared schemas and types.
+- Establish API/service boundaries.
+- Prepare error handling and validation conventions.
+
+### D. UI foundation
+
+Create the initial responsive application shells:
+
+- Candidate app.
+- Employer dashboard shell.
+- Reviewer/admin dashboard shell.
+
+Include:
+
+- Navigation.
+- Dashboard layout.
+- Reusable components.
+- Empty states.
+- Loading states.
+- Error states.
+- Responsive mobile behavior.
+
+Do not create fake functional assessment flows in this phase.
+
+### E. Documentation
+
+Create or update:
+
+- README.md
+- docs/PRODUCT_OVERVIEW.md
+- docs/SYSTEM_ARCHITECTURE.md
+- docs/DATABASE_BLUEPRINT.md
+- docs/SECURITY_ARCHITECTURE.md
+- docs/ASSESSMENT_ENGINE_DESIGN.md
+- docs/DEVELOPMENT_ROADMAP.md
+
+### F. Master checklist
+
+Create and validate `Checklist.html` with the complete task hierarchy described above.
+
+It must contain all current and future product requirements, including the features that will only be implemented in Prompts 2 and 3.
+
+Do not mark future features as completed.
+
+### G. Quality verification
+
+Run the available:
+
+- TypeScript checks.
+- Lint.
+- Build.
+- Tests.
+- Supabase configuration checks.
+
+Report any failure accurately.
+
+---
+
+# 19. THREE-PROMPT CONTINUITY CONTRACT
+
+This project will be developed using three master prompts.
+
+Prompt 1: Foundation, architecture and master checklist.
+
+Prompt 2: Core platform implementation.
+
+Prompt 3: Advanced intelligence, security, accessibility, integrations, testing and final completion.
+
+For all subsequent prompts:
+
+1. Continue using the same repository.
+2. Preserve existing architecture unless a change is justified.
+3. Read `Checklist.html` before starting.
+4. Inspect actual code before deciding what is complete.
+5. Never recreate already implemented modules.
+6. Update the same `Checklist.html`.
+7. Preserve completed task states.
+8. Add newly discovered requirements as properly categorized tasks.
+9. Do not mark tasks completed without satisfying acceptance criteria.
+10. Keep documentation synchronized with implementation.
+11. Report blockers and external dependencies.
+12. Maintain backward compatibility wherever practical.
+
+The checklist is the central progress tracker for the entire development lifecycle.
+
+---
+
+# 20. FINAL EXECUTION INSTRUCTIONS
+
+Do not respond with only an architecture explanation or a list of recommendations.
+
+Inspect the repository and perform the actual Prompt 1 work.
+
+Work systematically.
+
+If the repository is empty, initialize the required foundation.
+
+If it already contains code, integrate with it safely.
+
+Do not attempt to finish the entire Skill-Aegis platform in this phase.
+
+At the end, provide a concise implementation report containing:
+
+1. What was inspected.
+2. What was created.
+3. What was configured.
+4. What is actually working.
+5. What remains pending.
+6. What is blocked by external credentials or integrations.
+7. Build, type-check and test results.
+8. Location of `Checklist.html`.
+9. Actual completion statistics from the checklist.
+10. Exact recommended next action for Prompt 2.
+
+**The objective is to establish a robust, maintainable foundation for Skill-Aegis, with a complete and honest development checklist that will guide the entire product through all three prompts.**
+
+Remember:
+
+**Do not sacrifice architecture quality for superficial speed. Do not sacrifice real functionality for a visually impressive prototype.**

@@ -1,0 +1,404 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Non-PII account metadata and role anchor for Skill-Aegis users.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID owning this account."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["candidate", "employer", "reviewer", "admin"],
+          "description": "RBAC role; self-registration strictly enforces candidate."
+        },
+        "anonymousRef": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^SA-[A-Z0-9]{4,12}$",
+          "description": "Blind candidate reference token excluding PII."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "mr"],
+          "description": "UI language preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["userId", "role", "anonymousRef", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "IdentityVault": {
+      "title": "IdentityVault",
+      "description": "Strictly isolated PII document separated from blind evaluation collections.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Candidate legal or display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified account email address."
+        },
+        "collegeName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Institution name hidden during blind evaluation."
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Candidate city."
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Candidate state."
+        },
+        "graduationYear": {
+          "type": "number",
+          "description": "Expected or completed graduation year."
+        },
+        "cgpa": {
+          "type": "number",
+          "description": "Academic CGPA hidden during blind evaluation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "fullName", "email", "createdAt", "updatedAt"]
+    },
+    "BlindProfile": {
+      "title": "BlindProfile",
+      "description": "Anonymous candidate target-role and accessibility preferences safe for blind evaluation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "anonymousRef": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^SA-[A-Z0-9]{4,12}$",
+          "description": "Anonymous evaluation reference."
+        },
+        "targetRoleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Selected career role ID from catalogue."
+        },
+        "targetLevelId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Selected role-specific level ID."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "hi", "mr"],
+          "description": "Preferred UI language."
+        },
+        "lowBandwidthMode": {
+          "type": "boolean",
+          "description": "Low-bandwidth mode flag."
+        },
+        "voiceAssistanceEnabled": {
+          "type": "boolean",
+          "description": "Voice-assisted interaction preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "anonymousRef",
+        "targetRoleId",
+        "targetLevelId",
+        "preferredLanguage",
+        "lowBandwidthMode",
+        "voiceAssistanceEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssessmentBlueprint": {
+      "title": "AssessmentBlueprint",
+      "description": "Validated employer or platform assessment blueprint enforcing 100% difficulty sum.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Creator Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Human-readable blueprint title."
+        },
+        "journeyType": {
+          "type": "string",
+          "enum": ["beginner_learning", "direct_certification", "company_assessment"],
+          "description": "Logical separation of exam type."
+        },
+        "roleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target role ID."
+        },
+        "levelId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target role-specific level ID."
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Positive exam duration in minutes."
+        },
+        "totalMarks": {
+          "type": "number",
+          "description": "Positive total marks."
+        },
+        "passingThresholdPercent": {
+          "type": "number",
+          "description": "Threshold between 0 and 100."
+        },
+        "easyPct": {
+          "type": "number",
+          "description": "Easy difficulty ratio (0-100)."
+        },
+        "mediumPct": {
+          "type": "number",
+          "description": "Medium difficulty ratio (0-100)."
+        },
+        "hardPct": {
+          "type": "number",
+          "description": "Hard difficulty ratio (0-100)."
+        },
+        "expertPct": {
+          "type": "number",
+          "description": "Expert difficulty ratio (0-100)."
+        },
+        "randomizeOrder": {
+          "type": "boolean",
+          "description": "Randomize ordering within approved pool."
+        },
+        "useApprovedPoolOnly": {
+          "type": "boolean",
+          "description": "Restrict delivery strictly to approved pool."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "approved", "archived"],
+          "description": "Approval lifecycle state."
+        },
+        "version": {
+          "type": "number",
+          "description": "Blueprint version counter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "journeyType",
+        "roleId",
+        "levelId",
+        "durationMinutes",
+        "totalMarks",
+        "passingThresholdPercent",
+        "easyPct",
+        "mediumPct",
+        "hardPct",
+        "expertPct",
+        "randomizeOrder",
+        "useApprovedPoolOnly",
+        "status",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Admin-assigned elevated role record for verified employers and reviewers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["employer", "reviewer"],
+          "description": "Assigned staff role."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Admin verification state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["userId", "role", "verified", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin marker document readable only by self or existing admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin Firebase Auth UID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only governance audit record.",
+      "type": "object",
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of user performing action."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Event action identifier."
+        },
+        "entityType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "description": "Affected collection/entity name."
+        },
+        "entityId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Affected document ID."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300,
+          "description": "Non-PII human-readable summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["actorId", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Non-PII user account metadata and RBAC role anchor."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/IdentityVault" },
+      "description": "Strictly segregated Identity Vault PII (docId='identity'). Owner or Admin only."
+    },
+    "/blindProfiles/{anonymousRef}": {
+      "schema": { "$ref": "#/entities/BlindProfile" },
+      "description": "Anonymous candidate profiles used for blind evaluation without PII."
+    },
+    "/assessmentBlueprints/{blueprintId}": {
+      "schema": { "$ref": "#/entities/AssessmentBlueprint" },
+      "description": "Employer or platform assessment blueprints with strict 100% difficulty sum check."
+    },
+    "/staffRoles/{uid}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Admin-assigned employer/reviewer role records."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin marker collection."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable append-only audit log entries."
+    }
+  }
+}
